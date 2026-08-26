@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSR HAT Awards</title>
+
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0a0f2c;
+            color: white;
+            font-family: Arial;
+            margin: 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Logo */
+
+        .logo {
+            color: gold;
+            font-size: 40px;
+            margin: 20px;
+            font-weight: bold;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: black;
+            padding: 10px 60px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 45px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            /* makes Home About etc bigger */
+            font-weight: bold;
+            position: relative;
+        }
+
+        /* Hover underline animation */
+        .menu a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            background: gold;
+            left: 0;
+            bottom: -5px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            color: gold;
+        }
+
+        .menu a:hover::after {
+            width: 100%;
+        }
+
+
+
+
+        .one {
+            color: white;
+            padding: 20px;
+        }
+
+        .date {
+            font-size: 35px;
+            margin-top: 15px;
+            color: gold;
+            font-weight: bold;
+        }
+
+
+
+        /* Hero Section */
+
+        .first {
+            color: gold;
+            text-align: center;
+            font-size: 40px;
+            /* height: 80vh; */
+        }
+
+
+
+
+        .first {
+            min-height: 100vh;
+            background-image: url("award.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            /* zoom animation */
+            animation: zoomBg 10s infinite alternate;
+        }
+
+        /* Zoom animation */
+        @keyframes zoomBg {
+            0% {
+                background-size: 100%;
+            }
+
+            100% {
+                background-size: 120%;
+            }
+        }
+
+        .secondpage {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .secondpage {
+            /* Add background image */
+            background-image: url("yellow.jpg");
+
+            /* Make the image cover the whole section */
+            background-size: cover;
+        }
+
+        /* Card style */
+        .card {
+            width: 400px;
+            padding: 30px;
+
+            background: white;
+            border-radius: 15px;
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+            font-size: 18px;
+            line-height: 1.6;
+            color: white;
+
+            transition: 0.3s;
+            background: linear-gradient(50deg, rgb(72, 5, 72));
+        }
+
+        /* Hover effect */
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 2px solid white;
+            box-shadow: 0 0 15px white;
+        }
+
+        .thirdpage {
+            min-height: 100vh;
+            background-color:black;
+            display: flex;
+            justify-content: center;
+            /* center horizontally */
+            align-items: center;
+            /* center vertically */
+            gap: 30px;
+        }
+
+        .cardconnect {
+            width: 400px;
+            padding: 30px;
+            border-radius: 20px;
+            font-size: 18px;
+            line-height: 1.5;
+            color: white;
+            background: linear-gradient(50deg, rgb(99, 12, 99), rgb(214, 202, 202));
+            transition: 0.2s;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .cardconnect:hover {
+            /* card moves up and zooms */
+            transform: translateY(-15px) scale(1.05);
+            /* gold shadow */
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.6);
+            /* gold border */
+            border: 1px solid gold;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .cardCommunicate {
+            width: 400px;
+            padding: 30px;
+            border-radius: 20px;
+            font-size: 18px;
+            line-height: 1.5;
+            color: white;
+            background: linear-gradient(50deg, rgb(99, 12, 99), rgb(214, 202, 202));
+            transition: 0.2s;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .cardCommunicate:hover {
+            /* card moves up and zooms */
+            transform: translateY(-15px) scale(1.05);
+            /* gold shadow */
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.6);
+            /* gold border */
+            border: 1px solid gold;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .cardCollaborate {
+            width: 400px;
+            padding: 30px;
+            border-radius: 20px;
+            font-size: 18px;
+            line-height: 1.5;
+            color: white;
+            background: linear-gradient(50deg, rgb(99, 12, 99), rgb(214, 202, 202));
+            transition: 0.2s;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .cardCollaborate:hover {
+            /* card moves up and zooms */
+            transform: translateY(-15px) scale(1.05);
+            /* gold shadow */
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.6);
+            /* gold border */
+            border: 1px solid gold;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+
+
+
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        /* body {
+            background: url("abc.jpg") center/cover no-repeat;
+        } */
+
+        .awards {
+            text-align: center;
+            padding: 40px 5%;
+            min-height: 100vh;
+            background: url("abc.jpg") center/cover no-repeat;
+        }
+
+        .awards {
+            scroll-margin-top: 90px;
+        }
+
+
+
+        .awards h2 {
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .award-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .award-card {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid gold;
+        }
+
+
+        .fourthpage {
+            min-height: 100vh;
+            background-color: black;
+            color: white;
+            padding: 80px 10%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            scroll-margin-top: 90px;
+        }
+
+
+        .fourthpage h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .fourthpage p {
+            font-size: 20px;
+            margin-bottom: 50px;
+
+        }
+
+        .fourthpage h3 {
+            font-size: 30px;
+            color: gold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: black;
+
+        }
+
+        footer button {
+            margin: 10px;
+            padding: 12px 25px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 15px;
+            border: none;
+            text-transform: uppercase;
+            background: linear-gradient(50deg, gold, black);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            border: 2px solid white;
+            box-shadow: 0 0 15px white;
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">CSR HAT</h2>
+        <ul class="menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#connect">Connect</a></li>
+            <li><a href="#awards">Awards</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="first">
+        <h1>✨ CSR HAT NGO Awards 2026 ✨</h1>
+        <p class="date">🚀 Launching on <strong>7 October 2026</strong></p>
+        <p class="one">Honoring NGOs creating positive social impact</p>
+    </section>
+    <section id="about" class="secondpage">
+
+        <div class="card">
+            <p>
+                The CSR HAT NGO Awards 2026 celebrate organizations and individuals who are creating
+                meaningful change in communities across the country. These awards recognize dedication,
+                innovation, and compassion in the field of social impact.
+            </p>
+        </div>
+
+        <div class="card">
+            <p>
+                Across the world, NGOs are transforming lives. From education and healthcare to environmental
+                protection and community development. The CSR HAT NGO Awards shine a spotlight on those who
+                are working tirelessly to build a better and more sustainable future.
+            </p>
+        </div>
+
+    </section>
+
+    <section id="connect" class="thirdpage">
+        <div class="cardconnect">
+            <h1>🤝 Connect </h1>
+            <p>NGOs meet<br> build network </p>
+        </div>
+        <div class="cardCommunicate">
+            <h1> 💬 Communicate </h1>
+            <p>share ideas<br> inspire change </p>
+        </div>
+        <div class="cardCollaborate">
+            <h1>Collaborate</h1>
+            <p>work together<br> create impact </p>
+        </div>
+    </section>
+
+    <section id="awards" class="awards">
+
+        <h2 class="two">🏆 Award Categories 🏆</h2>
+
+        <div class="award-grid">
+
+            <div class="award-card">
+                <h3>📚 Best Education NGO</h3>
+                <p>Recognizing NGOs improving education.</p>
+            </div>
+
+            <div class="award-card">
+                <h3>🌱 Environmental Impact</h3>
+                <p>Honoring NGOs protecting nature.</p>
+            </div>
+
+            <div class="award-card">
+                <h3>🏥 Healthcare Support</h3>
+                <p>Celebrating healthcare initiatives.</p>
+            </div>
+
+            <div class="award-card">
+                <h3>❤️ Best Community Service</h3>
+                <p>Recognizing NGOs helping communities grow.</p>
+            </div>
+
+            <div class="award-card">
+                <h3>💡 Innovation for Social Good</h3>
+                <p>Honoring creative ideas that solve social challenges.</p>
+            </div>
+
+        </div>
+    </section>
+    <section id="contact" class="fourthpage">
+
+
+        <h2>📞 Contact CSR HAT Awards</h2>
+
+        <p>Have questions about nominations, partnerships, or the awards event?
+            Our team is here to help.</p>
+
+        <div class="contact-box">
+
+            <div class="contact-card">
+                <h3>📧 Email</h3>
+                <p>csrhat.awards@gmail.com</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>📞 Phone</h3>
+                <p>+91 98765 *****</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>📍 Location</h3>
+                <p>Mumbai, India</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>🤝 Partnerships</h3>
+                <p>For sponsorship & collaborations contact our CSR team.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        <a href="privacy.html">
+            <button>Privacy Policy</button>
+        </a>
+        <a href="terms.html">
+            <button>Terms & Conditions</button>
+        </a>
+        <p>© 2026 CSR HAT Awards</p>
+    </footer>
+
+</body>
+
+</html>
